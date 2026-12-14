@@ -1,0 +1,40 @@
+name: Build WiFi Commander for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wfc2/**'
+      - '.github/workflows/build-windows.yml'
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: wfc2/package-lock.json
+      - name: Install dependencies
+        working-directory: wfc2
+        run: npm install
+      - name: Build Windows installer
+        working-directory: wfc2
+        run: npm run build
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WiFiCommander-Windows-Installer
+          path: wfc2/dist/WiFiCommander-Setup-*.exe
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: wfc2/dist/WiFiCommander-Setup-*.exe
