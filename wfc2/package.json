@@ -1,0 +1,42 @@
+{
+  "name": "wifi-commander",
+  "version": "2.1.0",
+  "description": "WiFi Commander v2.1.0 - Android wireless control center",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --win nsis",
+    "pack": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "ping": "^0.4.4",
+    "node-arp": "^1.0.6",
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.wificommander.app",
+    "productName": "WiFi Commander",
+    "asar": true,
+    "files": ["src/**/*", "public/**/*", "assets/**/*", "package.json"],
+    "extraResources": [{"from":"tools/","to":"tools/","filter":["**/*"]}],
+    "win": {"target":["nsis"],"icon":"assets/icon.ico"},
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WiFi Commander",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "publish": {"provider":"github","owner":"tuckerlowson-del","repo":"Wifi-Controll"},
+    "artifactName": "WiFiCommander-Setup-${version}.${ext}",
+    "compression": "maximum"
+  }
+}
